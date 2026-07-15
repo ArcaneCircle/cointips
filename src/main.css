@@ -1,0 +1,272 @@
+:root {
+  --purple: #7c3aed;
+  --purple-dark: #5b21b6;
+  --purple-shadow: #5b21b623;
+  --purple-light: #ede9fe;
+  --golden: #d97706;
+  --golden-light: #fef3c7;
+  --golden-dark: #92400e;
+  --bg: #f8f9fa;
+  --card: #ffffff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --coin-url: url("/assets/coin.webp");
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(124, 58, 237, 0.05) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 85% 90%,
+      rgba(217, 119, 6, 0.05) 0%,
+      transparent 55%
+    );
+  pointer-events: none;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.92);
+  }
+}
+.modal-overlay {
+  animation: fadeIn 0.2s ease-out;
+}
+.modal-sheet {
+  animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coin-logo {
+  display: inline-block;
+  height: 2em;
+  content: var(--coin-url);
+}
+.coin-img {
+  content: var(--coin-url);
+}
+
+.user-card {
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.user-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--purple);
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+  border-radius: 0 2px 2px 0;
+}
+.user-card:hover::after {
+  transform: scaleY(1);
+}
+.user-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 24px -6px rgba(124, 58, 237, 0.12),
+    0 2px 8px -4px rgba(0, 0, 0, 0.05);
+}
+.user-card:active {
+  transform: translateY(0);
+}
+
+/* Quick-amount buttons */
+.qk-btn {
+  transition: all 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+.qk-btn:hover:not(.sel) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.15);
+  border-color: var(--purple) !important;
+}
+.qk-btn:active {
+  transform: scale(0.95);
+}
+.qk-btn.sel {
+  border-color: var(--purple) !important;
+  box-shadow: 0 4px 16px var(--purple-shadow);
+}
+
+/* Tip CTA */
+.tip-cta {
+  background: linear-gradient(
+    135deg,
+    var(--purple) 0%,
+    var(--purple-dark) 100%
+  );
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.tip-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 5s ease infinite;
+}
+.tip-cta:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px var(--purple-shadow);
+}
+.tip-cta:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+.tip-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.coin-badge {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: var(--golden-dark);
+  align-items: center;
+  font-weight: 600;
+  white-space: nowrap;
+  display: flex;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 14px;
+  font-size: 12.5px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* Input */
+.tip-input {
+  background-image: var(--coin-url);
+  background-repeat: no-repeat;
+  background-position: left 0.5rem center;
+  background-size: 1.5em 1.5em;
+  width: 100%;
+  padding: 11px 14px 11px calc(1.5em + 14px);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  transition: all 0.2s ease;
+}
+.tip-input:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+/* Toast */
+.toast {
+  animation: toastIn 0.3s ease-out;
+}
+.toast.out {
+  animation: toastOut 0.25s ease-out forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
